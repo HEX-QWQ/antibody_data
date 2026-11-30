@@ -1,6 +1,6 @@
 ## 抗原抗体结合预测任务
 
-用生物序列模型预测给定的抗原抗体能否结合
+我们从各大公开数据库中整合了大量抗原抗体配对数据，并进行筛选去重，筛选出一个大规模的病毒抗体配对数据集。该数据集可用于训练抗体生成模型与抗原抗体结合预测模型。
 
 ### 任务输入输出
 
@@ -13,9 +13,10 @@
 1. 公开数据库：从**公开数据库中挖掘抗原抗体配对数据**(PDB、SAbDab…)，这类公开数据库中只会记录实验证明能够结合的正样本，所以负样本通过构造的方式给出，将抗原按照50%的相似度聚类，然后将不同簇的抗原抗体进行重配充当负样本。
 2. 已发表的结合预测文章：这部分数据来自结合预测任务已发表的数据集类和模型类文章，正负样本有实验验证。
 
+
 ### 任务评估
 
-使用外部测试集进行评估，对收集到的数据集，设置一个抗原相似度阈值或者抗体相似度阈值，进行训练集、验证集和测试集的划分，使用分类指标进行评估
+使用外部测试集进行评估，对收集到的数据集，设置一个抗原相似度阈值或者抗体相似度阈值，进行训练集、验证集和测试集的划分，使用测试集的分类指标进行评估。
 
 ---
 
@@ -28,6 +29,22 @@
 | [`data/antibody_antigen_interaction/`](data/antibody_antigen_interaction/) | `antibody_antigen_interaction.xlsx` | 29,354 | Fv（轻链 + 重链） | 无（均为实验/结构证实的结合配对） | 公开数据库整合（PAD、ASD、SAbDab、SAAINT 等） |
 | [`data/AVIDa-hIL6/`](data/AVIDa-hIL6/) | `AVIDa-hIL6_standardized.xlsx` | 573,891 | VHH | `bind` 0/1（1 共 20,980） | COGNANO/AVIDa-hIL6，arXiv:2306.03329 |
 | [`data/AVIDa-SARS-CoV-2/`](data/AVIDa-SARS-CoV-2/) | `AVIDa-SARS-CoV-2_train.xlsx`、`AVIDa-SARS-CoV-2_test.xlsx` | 49,685 / 27,318 | VHH | `bind` 0/1 | COGNANO/AVIDa-SARS-CoV-2，arXiv:2405.18749 |
+
+### 派生数据集与构建脚本
+
+只有正样本的表（如 `antibody_antigen_interaction`）可以用 [`scripts/`](scripts/) 下的两个脚本
+构建成 **1:1 正负样本数据集** 并做**抗原不相交**的 train/val/test 划分：
+
+| 脚本 | 作用 |
+|---|---|
+| [`scripts/01_cluster_antigen_build_negatives.py`](scripts/01_cluster_antigen_build_negatives.py) | 对抗原侧做序列聚类，按“不同簇之间抗原-抗体重组”构造负样本 |
+| [`scripts/02_split_train_val_test.py`](scripts/02_split_train_val_test.py) | 按抗原序列相似度（默认 ≤95%）划分 train/val/test，并装配 1:1 数据集 |
+| [`scripts/build_dataset_1to1.sh`](scripts/build_dataset_1to1.sh) | 一键执行上面两步 |
+
+已在 `antibody_antigen_interaction` 上构建完成，产物在
+[`data/antibody_antigen_interaction/bind_dataset/`](data/antibody_antigen_interaction/bind_dataset/)
+（`train.csv` / `val.csv` / `test.csv` + 审计摘要），构建方法与统计见
+[`scripts/README.md`](scripts/README.md) 与该目录的 `README.md`。
 
 ### 列说明
 
