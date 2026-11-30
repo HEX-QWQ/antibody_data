@@ -1,0 +1,172 @@
+{
+  "source_dataset": "COGNANO/AVIDa-SARS-CoV-2",
+  "paper": "arXiv:2405.18749",
+  "split_rule": "dataset-provided train.csv (Alpaca P/puta) and test.csv (Alpaca C/christy)",
+  "columns": [
+    "vhh_chain",
+    "antigen_name",
+    "antigen_seq",
+    "source",
+    "literate",
+    "method",
+    "bind"
+  ],
+  "method": "phage display;NGS",
+  "files": {
+    "train": {
+      "path": "C:\\Users\\Administrator\\Desktop\\fold_metric\\AVIDa-SARS-CoV-2_train.xlsx",
+      "rows": 49685,
+      "bind_1": 15400,
+      "bind_0": 34285,
+      "subjects": {
+        "puta/male": 49685
+      },
+      "paper_table3": {
+        "binder": 15400,
+        "non_binder": 34285,
+        "total": 49685
+      },
+      "row_hash": "dd2cdce80a105157bbbb1ab090e802b73f87a217c61967e09bd8ce0df4e55f2b",
+      "per_antigen": {
+        "WT_cell": {
+          "n_pairs": 6044,
+          "n_bind": 1312
+        },
+        "D614G_cell": {
+          "n_pairs": 4652,
+          "n_bind": 1597
+        },
+        "Lambda_bead": {
+          "n_pairs": 4054,
+          "n_bind": 1454
+        },
+        "S2-domain_bead": {
+          "n_pairs": 3455,
+          "n_bind": 989
+        },
+        "Beta_cell": {
+          "n_pairs": 3364,
+          "n_bind": 1069
+        },
+        "Beta_bead": {
+          "n_pairs": 3201,
+          "n_bind": 1048
+        },
+        "Omicron_cell": {
+          "n_pairs": 3066,
+          "n_bind": 454
+        },
+        "Alpha+K417N_cell": {
+          "n_pairs": 2808,
+          "n_bind": 1244
+        },
+        "Alpha+E484K_cell": {
+          "n_pairs": 2752,
+          "n_bind": 1057
+        },
+        "Kappa_bead": {
+          "n_pairs": 2652,
+          "n_bind": 1287
+        },
+        "Delta_cell": {
+          "n_pairs": 2527,
+          "n_bind": 406
+        },
+        "Alpha_cell": {
+          "n_pairs": 2157,
+          "n_bind": 769
+        },
+        "OC43_bead": {
+          "n_pairs": 2035,
+          "n_bind": 301
+        },
+        "Delta_bead": {
+          "n_pairs": 1969,
+          "n_bind": 649
+        },
+        "Alpha_bead": {
+          "n_pairs": 1928,
+          "n_bind": 545
+        },
+        "Omicron_bead": {
+          "n_pairs": 1803,
+          "n_bind": 683
+        },
+        "PMS_bead": {
+          "n_pairs": 1218,
+          "n_bind": 536
+        }
+      }
+    },
+    "test": {
+      "path": "C:\\Users\\Administrator\\Desktop\\fold_metric\\AVIDa-SARS-CoV-2_test.xlsx",
+      "rows": 27318,
+      "bind_1": 6602,
+      "bind_0": 20716,
+      "subjects": {
+        "christy/female": 27318
+      },
+      "paper_table3": {
+        "binder": 6602,
+        "non_binder": 20716,
+        "total": 27318
+      },
+      "row_hash": "25f8251fcecb2386a5b28bedeb32238dc7cca58ef836289ae50e5d4eb92530fe",
+      "per_antigen": {
+        "WT_cell": {
+          "n_pairs": 4746,
+          "n_bind": 945
+        },
+        "D614G_cell": {
+          "n_pairs": 3784,
+          "n_bind": 762
+        },
+        "Beta_cell": {
+          "n_pairs": 2749,
+          "n_bind": 707
+        },
+        "Alpha+K417N_cell": {
+          "n_pairs": 2359,
+          "n_bind": 656
+        },
+        "Alpha+E484K_cell": {
+          "n_pairs": 2048,
+          "n_bind": 674
+        },
+        "S2-domain_bead": {
+          "n_pairs": 2020,
+          "n_bind": 291
+        },
+        "Alpha_cell": {
+          "n_pairs": 1751,
+          "n_bind": 465
+        },
+        "OC43_bead": {
+          "n_pairs": 1698,
+          "n_bind": 440
+        },
+        "PMS_bead": {
+          "n_pairs": 1687,
+          "n_bind": 1021
+        },
+        "Omicron_cell": {
+          "n_pairs": 1598,
+          "n_bind": 55
+        },
+        "Omicron_bead": {
+          "n_pairs": 1488,
+          "n_bind": 560
+        },
+        "Delta_cell": {
+          "n_pairs": 1390,
+          "n_bind": 26
+        }
+      }
+    }
+  },
+  "cross_split_pairs": {
+    "n_shared_pairs": 203,
+    "n_conflicting_label_pairs": 0,
+    "n_shared_vhh_sequences": 264
+  }
+}

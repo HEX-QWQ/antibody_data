@@ -1,0 +1,36 @@
+{
+  "output": "C:\\Users\\Administrator\\Desktop\\fold_metric\\AVIDa-hIL6_standardized.xlsx",
+  "rows": 573891,
+  "bad_rows": 0,
+  "columns": [
+    "vhh_chain",
+    "antigen_name",
+    "antigen_seq",
+    "source",
+    "literate",
+    "method",
+    "bind"
+  ],
+  "bind_1": 20980,
+  "bind_0": 552911,
+  "bind_rate": 0.036557,
+  "unique_antigens": 31,
+  "columns_source": {
+    "vhh_chain": "AVIDa-hIL6.csv: VHH_sequence (as provided, incl. signal peptide and C-terminal His6 tag)",
+    "antigen_name": "AVIDa-hIL6.csv: Ag_label (IL-6_WTs = wild type, IL-6_<mut> = alanine mutant)",
+    "antigen_seq": "antigen_sequences.csv: Ag_sequence (218 aa precursor, as provided)",
+    "source": "constant 'AVIDa-hIL6'",
+    "literate": "paper id + subject provenance + official train/test split (paper Table 2)",
+    "method": "constant 'phage display;NGS' (phage display biopanning + NGS read-count z-test labeling)",
+    "bind": "AVIDa-hIL6.csv: label (1 binding / 0 non-binding)"
+  },
+  "split_counts": {
+    "train": 292843,
+    "test": 281048
+  },
+  "paper_table2_totals": {
+    "train": 292843,
+    "test": 281048
+  },
+  "row_hash_sha256": "120f80b2b4f5c5ebd8eb0edb34a9659145e07dcd2acaf717ece8b987be719e6d"
+}

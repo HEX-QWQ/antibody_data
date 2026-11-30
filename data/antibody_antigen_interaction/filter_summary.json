@@ -1,0 +1,15 @@
+{
+  "source_file": "D:\\课题\\data_process\\antibody_antigen_interaction.xlsx",
+  "output_file": "C:\\Users\\Administrator\\Desktop\\fold_metric\\antibody_antigen_interaction_filtered_no_PAD_ASD_only.xlsx",
+  "rule": "drop rows whose `source` set is non-empty and fully contained in {PAD, ASD}; keep every row that also lists any other database",
+  "rows_total": 428113,
+  "rows_kept": 29354,
+  "rows_removed": 398759,
+  "removed_breakdown": {
+    "PAD_only": 275215,
+    "ASD_only": 84206,
+    "PAD_and_ASD": 39338
+  },
+  "distinct_source_sets_removed": 3,
+  "distinct_source_sets_kept": 200
+}
